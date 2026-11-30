@@ -121,6 +121,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .card:nth-child(3){margin-top:12vw}
 .card .duo{aspect-ratio:4/3;border-radius:6px}
 .card .cap{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;margin-top:14px}
+@media (max-width:700px){.card .cap{grid-template-columns:auto 1fr;row-gap:6px}.card .cap>.sm{grid-column:2;font-size:13px}.card h3 .arr{display:none}}
 .card h3{margin:0;font-family:var(--disp);font-weight:600;font-size:clamp(26px,2.8vw,44px);letter-spacing:-.03em;line-height:1}
 .card .n{color:var(--red);font-weight:600;font-size:14px}
 .card h3 .arr{display:inline-block;transform:translateX(-8px);opacity:0;transition:.5s var(--ease)}
