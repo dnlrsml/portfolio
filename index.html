@@ -410,6 +410,7 @@ body.on-case #case{display:block}
 .bs-canvas.grab{cursor:grabbing}
 .bs-plane{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .bsc{position:absolute;left:0;top:0;margin:0;border-radius:6px;overflow:hidden;background:#151515;will-change:transform;user-select:none}
+.bsc.cut img{object-fit:contain;padding:9%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));backface-visibility:hidden}
 .bsc img{object-fit:cover;transition:transform .9s var(--ease),opacity .4s;pointer-events:none}
 .bsc:hover img{transform:scale(1.06)}
 .bsc figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;gap:2px;font-size:15px;opacity:0;transform:translateY(8px);transition:.35s var(--ease);pointer-events:none}
@@ -929,6 +930,10 @@ const P = [
           ['Cult Member shirt', 'Merch', I('image-fc0decab-2ad0-4ae3-8d5a-f4f1ba6f8957.jpg', '4902748', 700)],
           ['Origami video-drop shirt', 'Merch', I('image-421e692e-16c9-490e-bfde-605def906d49.webp', '4902748', 700)],
           ['Kesha and the Creepies long sleeve', 'Merch', I('image-319a2436-af97-4d8a-a424-c1e192a352c1.webp', '4902748', 700)],
+          ['Ke$ha ornament', 'Merch', 'assets/kesha-ornament.webp'],
+          ['Dollar sign bandana', 'Merch', 'assets/kesha-dollar-bandana.webp'],
+          ['Vintage airbrush shirt', 'Merch', 'assets/kesha-airbrush-tee.webp'],
+          ['White cat ear crewneck', 'Merch', 'assets/kesha-cat-ear-crewneck.webp'],
           ['Origami how-to', 'Merch', I('image-66d7c1b7-100c-4c2d-ab9d-f9dc05fdef1a.webp', '4902748', 700)],
           ['.ERA — animated', 'Motion', 'v:66d19156fedaa3ce6cbf6d92/7wpaH_eCBUOFFMwZHJ969'],
           ['.ERA — screens', 'Motion', 'v:66d191640113ecadfa6e34ad/PqqXWujBRabZTheWazdoO'],
@@ -1387,6 +1392,7 @@ function setupBs(w) {
       if (k !== c.k || force) {
         const it = items[k]; c.k = k; c.item = it;
         const im = c.el.querySelector('img'); if (im.getAttribute('src') !== it.src) im.src = it.src;
+        c.el.classList.toggle('cut', it.src.includes('assets/kesha-'));
         im.alt = it.t; c.el.querySelector('b').textContent = it.t; c.el.querySelector('span').textContent = it.c;
         c.el.classList.toggle('vid', !!it.v);
       }
